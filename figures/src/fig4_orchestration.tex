@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+\node[b,text width=55mm](bc) at (-4.3,0){\textbf{Brain-C}: authority, planning, policy, approval\\Governance, strategy, human oversight};
+\node[ok,text width=55mm](bl) at (4.3,0){\textbf{Brain-L}: research, candidates, tool execution\\Web search, analysis, code generation};
+\draw[a,<->](bc)--node[l]{DualBrain\\orchestration}(bl);
+\node[h,text width=140mm](mk) at (0,-2.1){\textbf{Marketing arm: server-side email}\\Campaign planning, segmentation, drafting, approved distribution, delivery tracking, response analysis, ROI\\Controls: consent and unsubscribe, suppression lists, SPF / DKIM / DMARC, rate limits, secret isolation};
+\draw[a,<->](bc)--(bc|-mk.north);\draw[a,<->](bl)--(bl|-mk.north);\node[b,text width=29mm,minimum height=11mm](s0) at (-6,-4.6){1. User prompt /\\business goal};\node[b,text width=29mm,minimum height=11mm](s1) at (-2,-4.6){2. 5-Senses\\knowledge, memory};\draw[a](s0)--(s1);\node[b,text width=29mm,minimum height=11mm](s2) at (2,-4.6){3. StackAlign\\isolated microVMs};\draw[a](s1)--(s2);\node[b,text width=29mm,minimum height=11mm](s3) at (6,-4.6){4. Five-Nines\\compiler, build};\draw[a](s2)--(s3);\node[b,text width=29mm,minimum height=11mm](s4) at (6,-6.6){5. Security\\gates};\draw[a](s3)--(s4);\node[b,text width=29mm,minimum height=11mm](s5) at (2,-6.6){6. Signing and\\provenance};\draw[a](s4)--(s5);\node[b,text width=29mm,minimum height=11mm](s6) at (-2,-6.6){7. Human\\approval};\draw[a](s5)--(s6);\node[b,text width=29mm,minimum height=11mm](s7) at (-6,-6.6){8. Delivery};\draw[a](s6)--(s7);\draw[a](mk.south)--++(0,-.35)-|(s0.north);
+\draw[f](s5.south)--++(0,-.6)-|node[l,pos=.25]{reject, report and retry}($(s1.south west)+(-.2,-.2)$)--(s1.south west);
+\node[b,fill=white,text width=160mm] at (0,-8.8){Cross-cutting: sandboxed execution and provenance; GDPR, CAN-SPAM and audit trails; Bricks OS, KVM, Firecracker; SHA-256 traceability};
+\end{tikzpicture}\end{document}

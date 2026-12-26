@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+\node[t,anchor=west] at (-1.7,1.1){Core pipeline (genius-brain assumptions)};\node[b,text width=30mm,minimum height=18mm](c0) at (0,0){\textbf{DualBrain}\\Brain-C + Brain-L\\gated loop};\node[h,text width=30mm,below=5mm of c0](p0){Advisory gear\\router sits here};\draw[a](c0)--(p0);\node[b,text width=30mm,minimum height=18mm](c1) at (4,0){\textbf{StackAlign}\\Fail-closed Bash\\host gates and audit};\node[h,text width=30mm,below=5mm of c1](p1){Policy / fingerprint\\authority};\draw[a](c1)--(p1);\node[b,text width=30mm,minimum height=18mm](c2) at (8,0){\textbf{5-Senses}\\Hopfield + expert\\systems memory};\node[h,text width=30mm,below=5mm of c2](p2){KnowledgeMemory\\port};\draw[a](c2)--(p2);\node[b,text width=30mm,minimum height=18mm](c3) at (12,0){\textbf{LLM-models}\\Local model registry\\+ provenance};\node[h,text width=30mm,below=5mm of c3](p3){Artifact trust\\layer};\draw[a](c3)--(p3);\node[t,anchor=west] at (-1.7,-3.3){Extreme OS / runtime bricks (CPU, bare metal, microVM)};\node[b,text width=30mm,minimum height=27mm](z0) at (0,-5.2){\textbf{Zero}\\[2pt]115 KB bare-metal x86-64\\LLM kernel; Ring-3\\sandbox; self-healing};\node[h,text width=30mm,minimum height=11mm,below=3mm of z0]{Closest agent OS;\\CPU only};\node[b,text width=30mm,minimum height=27mm](z1) at (4,-5.2){\textbf{Neuro-Silica / CPU}\\[2pt]AArch64 functional\\simulator; research};\node[h,text width=30mm,minimum height=11mm,below=3mm of z1]{Not a full OS};\node[b,text width=30mm,minimum height=27mm](z2) at (8,-5.2){\textbf{Silica /\\BRICKS-64-MicroVM}\\[2pt]Defensive AArch64\\isolation + microVM};\node[h,text width=30mm,minimum height=11mm,below=3mm of z2]{Per-model isolation};\node[b,text width=30mm,minimum height=27mm](z3) at (12,-5.2){\textbf{secure-llm}\\[2pt]TEE-GPU; weight\\protection; five-plane\\architecture};\node[h,text width=30mm,minimum height=11mm,below=3mm of z3]{Theoretical\\companion};\node[r,text width=145mm] at (6,-8.7){None of the bricks is a GCPU (GPU-resident agent OS). No GCPU source is included.};
+\end{tikzpicture}\end{document}

@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+\node[b,text width=27mm,minimum height=50mm](k0) at (0.0,0){\textbf{DualBrain}\\[3pt]Prompt, plan, propose\\[3pt]Reasoning\\Planning\\Candidate generation\\Human approval};\node[b,text width=27mm,minimum height=50mm](k1) at (3.45,0){\textbf{5-Senses}\\[3pt]Knowledge authority, model intake\\[3pt]Memory, evidence\\Truth status\\Artifact audit\\secure-llm Recipe 3.1 model inspection};\draw[a](k0)--(k1);\node[ok,text width=27mm,minimum height=50mm](k2) at (6.9,0){\textbf{StackAlign}\\[3pt]Isolated research and execution\\[3pt]BRICKS-64-MicroVM\\KVM / Firecracker\\Jailer and seccomp\\Resource limits};\draw[a](k1)--(k2);\node[b,text width=27mm,minimum height=50mm](k3) at (10.350000000000001,0){\textbf{Five-Nines}\\[3pt]Build, verify, package\\[3pt]Compiler\\Validation\\Reproducible builds\\Signed artifacts};\draw[a](k2)--(k3);\node[h,text width=27mm,minimum height=50mm](k4) at (13.8,0){\textbf{Secure-LLM Protocol\\+ secure-llm}\\[3pt]Policy, integrity, deployment\\[3pt]MCP-1 governance\\Weight protection\\Runtime verification\\Deployment approval};\draw[a](k3)--(k4);\node[t] at (6.9,-3.4){Security foundation (applies to every stage)};\node[b,text width=27mm,minimum height=12mm](q0) at (0.0,-4.3){Artifact verification\\hash + format};\draw[a](q0)--(k0);\node[b,text width=27mm,minimum height=12mm](q1) at (3.45,-4.3){Isolation\\microVM + namespaces};\draw[a](q1)--(k1);\node[b,text width=27mm,minimum height=12mm](q2) at (6.9,-4.3){Encryption\\AES-256-GCM};\draw[a](q2)--(k2);\node[b,text width=27mm,minimum height=12mm](q3) at (10.350000000000001,-4.3){Audit logging\\append-only, hash-chained};\draw[a](q3)--(k3);\node[b,text width=27mm,minimum height=12mm](q4) at (13.8,-4.3){Defense in depth\\5-Senses + BRICKS};\draw[a](q4)--(k4);\node[ok,text width=120mm](hd) at (6.9,-6.2){\textbf{Human-approved delivery}\\Signed evidence bundle and approved company deployment};
+\node[g,fit=(q0)(q4)](Q){};\draw[a](Q.south)--(hd);
+\node[b,fill=white,text width=165mm] at (6.9,-7.7){Repositories: BRICKS-64-MicroVM (execution), secure-llm (model security), Secure-LLM-Construction-Protocol (policy, build), Cipherforge (orchestration), 5-Senses-{}-defensive-harness (validation)};
+\end{tikzpicture}\end{document}

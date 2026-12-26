@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[b,text width=42mm](p) at (0,0){\textbf{1. User / company prompt}\\Requirements, intended use, constraints, target environment};
+\node[ok,text width=42mm](m) at (6,0){\textbf{2. 5-Senses}\\Approved sources, plan, provenance, SHA-256};
+\node[b,text width=42mm](sa) at (12,0){\textbf{3. StackAlign microVMs}\\Research and analysis: PyTorch models, DNA, neural networks};
+\node[h,text width=42mm](fn) at (12,-3){\textbf{4. Five-Nines}\\Generate / modify code, compile, build artifacts};
+\node[b,text width=42mm](gt) at (6,-3){\textbf{5. Gates}\\Static analysis, vulnerability scan, unit and fuzz tests, runtime tests};
+\node[draw=navy,thick,diamond,fill=sand,aspect=1.6](d) at (0,-3){Pass?};
+\node[ok,text width=42mm](sg) at (0,-6){\textbf{6. Signing and provenance}\\Hashes, build metadata, SLSA provenance};
+\node[b,text width=42mm](hu) at (6,-6){\textbf{7. Human approval}\\Source, artifacts, findings, dependencies, licenses};
+\node[ok,text width=42mm](dl) at (12,-6){\textbf{8. Company delivery}\\Deploy with full traceability};
+\draw[a](p)--(m);\draw[a](m)--(sa);\draw[a](sa)--(fn);\draw[a](fn)--(gt);\draw[a](gt)--(d);
+\draw[a](d)--node[l]{yes}(sg);\draw[a](sg)--(hu);\draw[a](hu)--(dl);
+\node[r,text width=36mm](rr) at (0,-9){\textbf{Reject, report, retry}\\Findings to compiler; update plan};
+\node[r,text width=42mm](rf) at (6,-9){\textbf{5-Senses records failure}\\Log evidence, adjust strategy};
+\draw[f](d.west)--++(-1.7,0)node[l,pos=.6]{no}|-(rr.west);
+\draw[f](rf)--(rr);
+\draw[f](sa.east)--++(.5,0)|-node[l,pos=.75]{StackAlign failure}(rf.east);
+\node[b,fill=white,text width=150mm] at (6,-10.6){Retries are bounded: after $N_{max}$ rejections the task stops and goes to a human.};
+\end{tikzpicture}\end{document}

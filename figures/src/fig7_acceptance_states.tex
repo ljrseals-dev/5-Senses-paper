@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[b](o) at (0,0){OBSERVED};\node[b](c) at (3.3,0){CANDIDATE};\node[h](v) at (6.6,0){VALIDATED};\node[ok](p) at (9.9,0){APPROVED};\node[ok](q) at (13.2,0){RELEASED};
+\node[r](x) at (5,-2.2){REJECTED};
+\draw[a](o)--node[l,above=1mm]{propose}(c);\draw[a](c)--node[l,above=1mm]{gates pass}(v);\draw[a](v)--node[l,above=1mm]{human ok}(p);\draw[a](p)--node[l,above=1mm]{sign, ship}(q);
+\draw[f](c)--node[l]{gate fail}(x);\draw[f](v)--node[l]{human deny}(x);
+\end{tikzpicture}\end{document}

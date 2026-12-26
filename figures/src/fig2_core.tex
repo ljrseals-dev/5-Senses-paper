@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,calc,backgrounds}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}\definecolor{rose}{HTML}{FBE4E4}\definecolor{mint}{HTML}{E5F3E8}
+\tikzset{every node/.style={font=\footnotesize},
+ b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ h/.style={b,fill=sand}, r/.style={b,fill=rose}, ok/.style={b,fill=mint},
+ g/.style={draw=navy,dashed,rounded corners=3pt,inner sep=6pt},
+ a/.style={-{Stealth},draw=navy,thick}, f/.style={a,draw=red!70!black,dashed},
+ l/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center,text=navy},
+ t/.style={font=\small\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[h](op) at (0,0){Human operator / business request};
+\node[b,text width=42mm](bc) at (-3.3,-2){\textbf{Brain-C}: analytical\\Authority and policy};
+\node[b,text width=42mm](bl) at (3.3,-2){\textbf{Brain-L}: creative\\Multimodal candidate generation};
+\node[b,text width=42mm](hm) at (0,-3.9){Hierarchical memory\\Evidence and provenance};
+\node[t] (core) at (0,-.95){DualBrain shared intelligence core};
+\node[g,fit=(core)(bc)(bl)(hm)](G){};
+\draw[a](op)--(G.north);\draw[a,<->](bc)--node[l]{plan /\\candidate}(bl);
+\draw[a,<->](bc.south)|-(hm.west);\draw[a,<->](bl.south)|-(hm.east);
+\node[b,text width=44mm](ki) at (-5.5,-6.2){\textbf{Knowledge ingestion}\\PDF / docs / source code $\to$ OCR and PyMuPDF $\to$ vector paths and diagram clustering $\to$ SHA-256};
+\node[b,text width=44mm](mi) at (0,-6.2){\textbf{Model intelligence}\\GLM integration + local LLM inference + PyTorch research $\to$ artifact and weight inspection};
+\node[h,text width=44mm](rp) at (5.5,-6.2){\textbf{Remote prompt control plane}\\Signed versioned directives $\to$ signature / schema / policy check $\to$ flags and expiry $\to$ audit history};
+\draw[a](ki.north)--(G.south-|ki.north);\draw[a](mi)--node[l]{model evidence}(G);\draw[a](rp.north)--(G.south-|rp.north);
+\node[b,text width=30mm](ra) at (-6,-9){Research agent};
+\node[b,text width=22mm](aa) at (-2.6,-9){Architecture agent};
+\node[b,text width=20mm](ca) at (.4,-9){Coding agent};
+\node[b,text width=20mm](co) at (3.3,-9){Compiler agent};
+\node[b,text width=20mm](va) at (6.2,-9){Verification agent};
+\foreach \x/\y in {ra/aa,aa/ca,ca/co,co/va}\draw[a](\x)--(\y);
+\draw[f](va.north)--++(0,.7)-|node[l,pos=.25]{rejected: evidence + diagnostics}(ca.north);
+\node[t](ae) at (-6,-8){Agentic engineering};
+\node[b,text width=155mm](sa) at (0,-10.8){\textbf{StackAlign isolated execution}: KVM / microVM boundary $\to$ build environment $\to$ static analysis $\to$ dependency and artifact verification $\to$ automated tests};
+\draw[a](ca)--(ca|-sa.north);
+\node[ok,text width=155mm](fn) at (0,-12.4){\textbf{Five-Nines verified software}: reproducible build $\to$ artifact signing $\to$ human approval $\to$ controlled release};
+\draw[a](sa)--node[l]{verified artifacts}(fn);
+\draw[a](va.east)--++(.45,0)|-node[l,pos=.25]{pass}(fn.east);\node[l] at (5.5,-4.8){local policy overrides};
+\end{tikzpicture}\end{document}
